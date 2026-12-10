@@ -411,6 +411,14 @@ jobs:
         with:
           channel: "stable"
           flutter-version: ${{ env.FLUTTER_VERSION }}
+          architecture: x64
+
+      - name: Add flutter to PATH
+        shell: pwsh
+        run: |
+          $root = "C:/hostedtoolcache/windows/flutter/stable-${{ env.FLUTTER_VERSION }}-x64"
+          if (!(Test-Path "$root/bin/flutter.bat")) { Get-ChildItem C:/hostedtoolcache/windows -Directory -Recurse -Depth 2 | Select-Object FullName; exit 1 }
+          "$root/bin" | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
 
       # https://github.com/flutter/flutter/issues/155685
       - name: Replace engine with rustdesk custom flutter engine
