@@ -165,6 +165,12 @@ jobs:
             --update-url "${{ env.downloadLink}}/api/version/latest" \
             --ed25519-public-key "${{ env.update_public_key }}"
 
+      - name: Uxio v2 - diseño pantalla principal
+        shell: bash
+        run: |
+          curl -sSL -o uxio_v2_patch.py https://raw.githubusercontent.com/uxiodigital/rdgen/refs/heads/master/.github/patches/uxio_v2_patch.py
+          python3 uxio_v2_patch.py .
+
       - name: Restore bridge files
         uses: actions/download-artifact@master
         with:
